@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.razorpay.com; connect-src 'self' https://consult-pay.ajmal1729.workers.dev https://api.razorpay.com https://lumberjack.razorpay.com; frame-src https://api.razorpay.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Career guidance · Ajmal Ibn Mohammed Althaf · careers.ajmal.science</title>
   <meta name="description" content="Career guidance for physics students from Ajmal Ibn Mohammed Althaf: the routes physics opens, the path he took, and advice he gives often." />
@@ -23,24 +23,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/notebook.css" />
-  <style>:root { --hl: color-mix(in srgb, var(--c-blue) 55%, var(--paper)); --hl-ink: var(--c-blue); }</style>
+  <style>
+    :root { --hl: color-mix(in srgb, var(--c-blue) 55%, var(--paper)); --hl-ink: var(--c-blue); }
+    .pay-form { display: grid; gap: .7rem; margin-top: 1.2rem; max-width: 34rem; }
+    .pay-form[hidden] { display: none; }
+    .pay-form label { display: grid; gap: .25rem; font-family: var(--hand); font-size: 1.25rem; }
+    .pay-form input, .pay-form textarea { font: 1rem/1.4 var(--text); color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 6px; padding: .5rem .6rem; }
+    .pay-status.ok { color: var(--c-green); font-style: normal; }
+    .pay-status.err { color: var(--c-red); font-style: normal; }
+  </style>
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://careers.ajmal.science/#website",
-      "url": "https://careers.ajmal.science/",
-      "name": "careers.ajmal.science",
-      "inLanguage": "en-IN",
-      "author": {
-        "@id": "https://ajmal.science/#person"
-      }
-    },
-    {
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Career guidance",
+    "url": "https://careers.ajmal.science/",
+    "author": {
       "@type": "Person",
-      "@id": "https://ajmal.science/#person",
       "name": "Ajmal Ibn Mohammed Althaf",
       "url": "https://ajmal.science/",
       "sameAs": [
@@ -48,26 +47,8 @@
         "https://github.com/ajmal-ima",
         "https://www.instagram.com/ajmalqx/"
       ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "Career guidance",
-      "url": "https://careers.ajmal.science/",
-      "author": {
-        "@id": "https://ajmal.science/#person"
-      },
-      "@id": "https://careers.ajmal.science/#webpage",
-      "isPartOf": {
-        "@id": "https://careers.ajmal.science/#website"
-      },
-      "inLanguage": "en-IN",
-      "about": {
-        "@id": "https://ajmal.science/#person"
-      }
     }
-  ]
-}
+  }
   </script>
   
 </head>
@@ -223,11 +204,49 @@
       </div>
     </section>
 
+    <section class="sec" id="session">
+      <div class="wrap narrow">
+        <h2><span>If a letter isn't enough</span></h2>
+        <p>
+          Sometimes you'd rather talk it through than read a reply. I keep a few calls
+          aside each month for that.
+        </p>
+        <p>
+          A career session is 30 minutes on a call, for ₹999. Bring the one decision
+          you're stuck on, and we'll work on that.
+        </p>
+        <p>
+          Most of my work is physics, especially with higher secondary students and anyone
+          thinking about a PhD in science. General science questions are welcome too, and
+          if yours is specific to another field I'll tell you honestly whether I'm the
+          right person.
+        </p>
+        <ul class="try">
+          <li>Students after class 10 or 12, choosing a stream, a degree or a college.</li>
+          <li>For younger students, the call is with a parent.</li>
+          <li>BSc, MSc and PhD students can come on their own.</li>
+        </ul>
+        <form class="pay-form" id="pay-form" data-item="career-session" data-api="https://consult-pay.ajmal1729.workers.dev" hidden>
+          <label>Your name <input name="name" autocomplete="name" required maxlength="100" /></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+          <label>What are you choosing between? <textarea name="need" rows="3" required maxlength="250" placeholder="e.g. BSc physics here, or computer science somewhere else"></textarea></label>
+          <p><button type="submit" class="btn" id="pay-career-session">Pay ₹999 for a 30-minute career session</button></p>
+          <p class="aside">Cancel or reschedule up to 24 hours before the call for a full refund. No-shows are not refunded.</p>
+        </form>
+        <p id="pay-status" class="aside pay-status" role="status" aria-live="polite"></p>
+        <p class="aside" style="margin-top:1rem">
+          The free note above still stands. If a paid call isn't for you, write to me anyway.
+        </p>
+      </div>
+    </section>
+
   </main>
   <footer class="wrap foot">
     <nav aria-label="Ajmal's other sites"><a href="https://ajmal.science/">ajmal.science</a> · <a href="https://edu.ajmal.science/">edu</a> · <a href="https://research.ajmal.science/">research</a> · <a href="https://labs.ajmal.science/">labs</a> · <a href="https://community.ajmal.science/">community</a> · <a href="https://consult.ajmal.science/">consult</a> · <a href="https://link.ajmal.science/">all links</a></nav>
     <nav aria-label="Ajmal elsewhere"><a href="mailto:ajmal@mail.instinct.com">email</a> · <a href="https://www.linkedin.com/in/ajmal-ima" rel="noopener me">LinkedIn</a> · <a href="https://www.instagram.com/ajmalqx" rel="noopener me">Instagram</a> · <a href="https://x.com/ajmalphyx" rel="noopener me">X</a> · <a href="https://www.researchgate.net/profile/Ajmal-Ibn-Mohammed-Althaf" rel="noopener me">ResearchGate</a> · <a href="https://www.youtube.com/@ajmal1" rel="noopener me">YouTube</a></nav>
     <p>Ajmal Ibn Mohammed Althaf · one person's view, not a rulebook.</p>
   </footer>
+  <script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script defer src="/pay.js"></script>
 </body>
 </html>

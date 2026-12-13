@@ -25,13 +25,22 @@
   <link rel="stylesheet" href="/notebook.css" />
   <style>:root { --hl: color-mix(in srgb, var(--c-blue) 55%, var(--paper)); --hl-ink: var(--c-blue); }</style>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Career guidance",
-    "url": "https://careers.ajmal.science/",
-    "author": {
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://careers.ajmal.science/#website",
+      "url": "https://careers.ajmal.science/",
+      "name": "careers.ajmal.science",
+      "inLanguage": "en-IN",
+      "author": {
+        "@id": "https://ajmal.science/#person"
+      }
+    },
+    {
       "@type": "Person",
+      "@id": "https://ajmal.science/#person",
       "name": "Ajmal Ibn Mohammed Althaf",
       "url": "https://ajmal.science/",
       "sameAs": [
@@ -39,8 +48,26 @@
         "https://github.com/ajmal-ima",
         "https://www.instagram.com/ajmalqx/"
       ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Career guidance",
+      "url": "https://careers.ajmal.science/",
+      "author": {
+        "@id": "https://ajmal.science/#person"
+      },
+      "@id": "https://careers.ajmal.science/#webpage",
+      "isPartOf": {
+        "@id": "https://careers.ajmal.science/#website"
+      },
+      "inLanguage": "en-IN",
+      "about": {
+        "@id": "https://ajmal.science/#person"
+      }
     }
-  }
+  ]
+}
   </script>
   
 </head>
